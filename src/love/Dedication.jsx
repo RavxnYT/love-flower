@@ -15,10 +15,10 @@ function Letter({ dialog }) {
           </button>
         </form>
         <h2 id="letter-heading">My Lynn,</h2>
-        <p>I hid your name in the petals. It felt right, because you have a way of turning up in the little things.</p>
-        <p>A song comes on and I want to send it to you. Something makes me laugh and I wish I could hear you laughing too.</p>
-        <p>My favorite part of making this flower was imagining your smile when it opened.</p>
-        <p className="signature">I love you, Lynn.</p>
+        <p>All these days you’ve been sick, I’ve just wanted to give you the biggest hug and stay with you till you feel better.</p>
+        <p>Even when I can’t see you, I still think about you every single day. And somehow I keep loving you and missing you more and more.</p>
+        <p>I love you from the bottom of my heart, my one and only cutie monkey pie.</p>
+        <p className="signature">You are my everything.</p>
         <svg className="ink-heart" viewBox="0 0 130 55" aria-hidden="true">
           <path d="M4 45Q23 45 48 38C86 28 101 -4 81 7Q68 14 60 29C66 0 40 3 51 23Q58 37 72 46Q85 39 126 40" />
         </svg>
