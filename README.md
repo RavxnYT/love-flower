@@ -7,6 +7,14 @@ About 23,000 sentences gather out of the dark. They form a tiny closed bud, whic
 
 There is no flower mesh anywhere. Every petal, sepal, leaf, the stem and the spiral centre are sentence quads. The parametric surfaces in `src/utils/petalCoordinates.js` only tell sentences where to stand and are never rendered. Remove the text and nothing remains.
 
+## GitHub Pages
+
+Open [docs/index.html](docs/index.html) in a browser for a local preview. The page includes the animation and fonts in one file.
+
+To publish, open **Settings → Pages** in the GitHub repository. Select **Deploy from a branch**, choose **main** and **/docs**, then click **Save**.
+
+After editing the source, run `npm ci` and `npm run build:pages`. Commit and push the updated `docs/index.html` with your changes.
+
 ## Run
 
 ```bash
