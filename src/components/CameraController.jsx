@@ -20,7 +20,15 @@ export default function CameraController({ cam, uniforms, free }) {
   const view = useMemo(() => new URLSearchParams(window.location.search).get('view')?.split(',').map(Number), [])
 
   useFrame(() => {
-    if (free) return
+    if (free) {
+      // Move the focus from the stem to the hidden words as she zooms in.
+      const orbit = controls.current
+      const distance = THREE.MathUtils.smoothstep(orbit.getDistance(), 6, 21)
+      const focusY = THREE.MathUtils.lerp(STEM.P3.y, target.current.y, distance)
+      camera.position.y += focusY - orbit.target.y
+      orbit.target.y = focusY
+      return
+    }
     if (view) Object.assign(cam, { radius: view[0], az: view[1], el: view[2], ty: view[3], follow: 0 })
     // follow the bud as the stem lifts it; keep the whole sculpture in frame on any aspect
     curve.getPoint(uniforms.uGrow.value, tmp)
@@ -28,7 +36,8 @@ export default function CameraController({ cam, uniforms, free }) {
     const fixed = new THREE.Vector3(0, cam.ty, 0)
     target.current.copy(fixed).lerp(tmp, cam.follow)
     const aspect = size.width / size.height
-    const r = cam.radius / Math.min(1, aspect * 0.95)
+    // Stay inside the orbit range during the final pullback on narrow screens.
+    const r = Math.min(27, cam.radius / Math.min(1, aspect * 0.95))
     const az = cam.az * DEG, el = cam.el * DEG
     camera.position.set(
       target.current.x + r * Math.cos(el) * Math.sin(az),

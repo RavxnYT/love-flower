@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:single": "vite build --mode single --outDir dist-single",
     "build:pages": "vite build --mode single --outDir docs",
+    "postbuild:pages": "node -e \"require('node:fs').copyFileSync('docs/index.html', 'love-flower-standalone.html')\"",
     "preview": "vite preview",
     "fonts": "python3 tools/build_fonts.py"
   },
@@ -15,6 +16,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/cormorant-garamond": "6.0.0",
+    "@fontsource/great-vibes": "6.0.0",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
     "@react-three/postprocessing": "^2.19.1",

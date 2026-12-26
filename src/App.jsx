@@ -1,38 +1,65 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import languages from './utils/languageData.json'
 import { loadFonts } from './utils/fonts'
 import { buildAtlas } from './utils/textAtlas'
 import { buildFlower } from './utils/petalCoordinates'
 import Experience from './components/Experience'
+import Opening from './love/Opening'
+import Dedication, { recipient } from './love/Dedication'
 
-// No titles, captions, counts or controls on screen: the sentences are the only text.
-// (Press R to replay the growth.)
 export default function App() {
   const [data, setData] = useState(null)
-  const [playId, setPlayId] = useState(0)
+  const [showOpening, setShowOpening] = useState(true)
+  const [playId, setPlayId] = useState(null)
+  const [finished, setFinished] = useState(false)
+  const onBloom = useCallback(() => setFinished(true), [])
+  const replay = useCallback(() => {
+    setFinished(false)
+    setPlayId((n) => n + 1)
+  }, [])
 
   useEffect(() => {
     loadFonts().then((stacks) => {
-      const atlas = buildAtlas(languages, stacks)
+      const signature = { font: 'latin', text: recipient }
+      const atlas = buildAtlas([...languages, signature], stacks)
       const small = Math.min(window.innerWidth, window.innerHeight) < 700
-      const t0 = performance.now()
-      const flower = buildFlower(atlas.entries, { density: small ? 0.6 : 1 })
-      console.info(`[flower] ${flower.count} sentences · ${flower.languages} languages · ${(performance.now() - t0) | 0} ms`)
+      const flower = buildFlower(atlas.entries.slice(0, -1), {
+        density: small ? 0.6 : 1, signature: atlas.entries.at(-1),
+      })
       setData({ atlas, flower })
     })
-    const onKey = (e) => (e.key === 'r' || e.key === 'R') && setPlayId((n) => n + 1)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  useEffect(() => {
+    if (playId === null) return
+    const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector('dialog[open]')) return
+      if (e.key === 'r' || e.key === 'R') replay()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [playId, replay])
+
   return (
-    <Canvas
-      dpr={[1, 2]}
-      gl={{ antialias: false, powerPreference: 'high-performance' }}
-      camera={{ fov: 38, near: 0.05, far: 250, position: [3, 2, 4] }}
-    >
-      {data && <Experience key={playId} atlas={data.atlas} flower={data.flower} playId={playId} />}
-    </Canvas>
+    <main>
+      {playId !== null && data && (
+        <div className={finished ? 'garden bloomed' : 'garden'}>
+          <Canvas
+            dpr={[1, 2]}
+            gl={{ antialias: false, powerPreference: 'high-performance' }}
+            camera={{ fov: 38, near: 0.05, far: 250, position: [3, 2, 4] }}
+            aria-label="A pink flower made of love notes in 117 languages"
+          >
+            <Experience key={playId} {...data} playId={playId} onBloom={onBloom} />
+          </Canvas>
+        </div>
+      )}
+      {showOpening && (
+        <Opening onStart={() => setPlayId(0)} starting={playId !== null}
+          leaving={playId !== null && !!data} onExit={() => setShowOpening(false)} />
+      )}
+      {finished && <Dedication onReplay={replay} />}
+    </main>
   )
 }

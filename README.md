@@ -1,6 +1,6 @@
-# The language of love — a cinematic 3D typographic flower
+# For My Lynn ❤️
 
-Original work by **Arpita Tech AI**. This copy is maintained by **Hamza Ghaffar** ([github.com/hamzaghaffar029](https://github.com/hamzaghaffar029)).
+Personalized from [Hamza Ghaffar’s copy](https://github.com/hamzaghaffar029/creative-code-reels-main/tree/main/love-words-flower) of the original work by **Arpita Tech AI**.
 
 A peony-rose drawn entirely with sentences that mean "I love you" in 117 languages, each in its native script.
 About 23,000 sentences gather out of the dark. They form a tiny closed bud, which rises on a growing stem and opens layer by layer into a full bloom above a glossy black mirror. The whole sequence takes about 30 seconds.
@@ -13,7 +13,7 @@ Open [docs/index.html](docs/index.html) in a browser for a local preview. The pa
 
 To publish, open **Settings → Pages** in the GitHub repository. Select **Deploy from a branch**, choose **main** and **/docs**, then click **Save**.
 
-After editing the source, run `npm ci` and `npm run build:pages`. Commit and push the updated `docs/index.html` with your changes.
+After editing the source, run `npm ci` and `npm run build:pages`. Commit and push the updated `docs/index.html` and `love-flower-standalone.html` with your changes.
 
 ## Run
 
@@ -23,7 +23,9 @@ npm run dev            # dev server only
 npm run build:single   # one self-contained HTML file in dist-single/
 ```
 
-There's no on-screen UI. After the 30-second sequence you can drag to orbit and scroll to zoom. Press **R** to replay.
+Tap the heart to begin. Once the flower opens, read the dedication, open the letter, or zoom in to look for the name hidden in the petals. Drag to orbit and scroll or pinch to zoom. Use the replay button or press **R** to watch the bloom again.
+
+Edit the opening in `src/love/Opening.jsx` and the name, dedication, and letter in `src/love/Dedication.jsx`.
 Dev-only URL helpers: `?seek=18&pause` freezes a moment, and `&view=radius,azimuth,elevation,targetY` sets the camera.
 
 ## Structure

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <defs>
+    <radialGradient id="silk" cx=".76" cy=".04" r=".94">
+      <stop stop-color="#ffa3ac"/>
+      <stop offset=".22" stop-color="#d44468"/>
+      <stop offset=".54" stop-color="#921636"/>
+      <stop offset=".88" stop-color="#4a041b"/>
+      <stop offset="1" stop-color="#2e0315"/>
+    </radialGradient>
+    <linearGradient id="fold" x1="0" y1=".8" x2="1" y2=".4">
+      <stop stop-color="#2c0413"/>
+      <stop offset=".5" stop-color="#8c0f32"/>
+      <stop offset=".78" stop-color="#ed4e69"/>
+      <stop offset="1" stop-color="#70021e"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#de335a" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#ffb3a8"/>
+      <stop offset="1" stop-color="#eb587e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#silk)" d="M5 65C43 57 40 17 69 12C79 11 84 2 94 8C118 24 117 56 88 72Q46 90 5 65Z"/>
+  <path fill="url(#fold)" d="M5 65C51 79 55 50 87 51C102 52 110 47 113 38C103 84 59 104 5 65Z"/>
+  <path fill="none" stroke="url(#edge)" stroke-width="1.6" d="M5 65C51 79 55 50 87 51C102 52 110 47 113 38"/>
+</svg>

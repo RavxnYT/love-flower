@@ -26,7 +26,7 @@ export const STEM = {
   P3: v3(0.05, 6.0, 0.12),
 }
 
-export function buildFlower(entries, { seed = 11, density = 1 } = {}) {
+export function buildFlower(entries, { seed = 11, density = 1, signature } = {}) {
   const rnd = rng32(seed)
   const ctx = { rnd, picker: new Picker(entries, rnd), out: [] }
   const sp = (x) => x / Math.sqrt(density) // line spacing scales with density
@@ -190,6 +190,7 @@ export function buildFlower(entries, { seed = 11, density = 1 } = {}) {
     const K = Math.round(clamp((2 * P.W) / sp(0.078), 5, 34))
     const sheets = k > 0.35 || comp === COMP.SEPAL ? [0, 1] : [0]
     for (const sheet of sheets) {
+      const firstWord = ctx.out.length
       const off = -0.024 * P.W
       const Ss = sheet
         ? (u, v, pose) => {
@@ -212,6 +213,20 @@ export function buildFlower(entries, { seed = 11, density = 1 } = {}) {
             Object.assign(w, { comp, color: c, hinge, delay: clamp(dBase + u * 0.06 + rnd() * 0.04, 0, 1), open: openDelay, sway: 1, aux: k })
           },
         })
+      }
+      // Tuck the name into a matching space on the front of each outer petal.
+      if (signature && comp === COMP.PETAL && k > 0.6 && sheet === 0) {
+        let best, score = Infinity
+        for (let i = firstWord; i < ctx.out.length; i++) {
+          const word = ctx.out[i]
+          if (word.tc < 0.65 || word.h < 0.07) continue
+          const fit = Math.abs(word.pose[1].len / word.h - signature.aspect) + Math.abs(word.tc - 0.84)
+          if (fit < score) { best = word; score = fit }
+        }
+        if (best) {
+          best.ph = signature
+          best.color.set('#ffdbad').multiplyScalar(1.4)
+        }
       }
     }
     // the petal's silhouette, traced by a chain of sentences
@@ -282,6 +297,6 @@ export function buildFlower(entries, { seed = 11, density = 1 } = {}) {
   })
 
   const attributes = pack(ctx.out, rnd)
-  const langs = new Set(ctx.out.map((w) => w.ph.lang))
+  const langs = new Set(ctx.out.map((w) => w.ph.lang).filter(Boolean))
   return { attributes, count: ctx.out.length, languages: langs.size, headBase }
 }
